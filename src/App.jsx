@@ -1,46 +1,31 @@
+﻿import { useState } from "react";
 import EventCard from "./components/EventCard.jsx";
-import EventCount from "./components/EventCount.jsx";
-const events = [
-  {
-    id: 1,
-    title: "Веб-дизайн",
-    date: "12 декабря",
-    place: "Аудитория 203",
-    category: "Мастер-класс",
-  },
-  {
-    id: 2,
-    title: "Практика JavaScript",
-    date: "15 декабря",
-    place: "Лаборатория 5",
-    category: "Практикум",
-  },
-  {
-    id: 3,
-    title: "Карьерная встреча",
-    date: "18 декабря",
-    place: "Актовый зал",
-    category: "Встреча",
-  },
-  {
-    id: 4,
-    title: "Выставка проектов",
-    date: "20 декабря",
-    place: "Холл колледжа",
-    category: "Выставка",
-  },
+import AddEventForm from "./components/AddEventForm.jsx";
+
+const startEvents = [
+  { id: 1, title: "Лекция по React", date: "10.12.2026" },
+  { id: 2, title: "Практика по компонентам", date: "11.12.2026" },
 ];
+
 export default function App() {
+  const [events, setEvents] = useState(startEvents);
+
+  function addEvent(event) {
+    setEvents((prev) => [...prev, { ...event, id: Date.now() }]);
+  }
+
+  function removeEvent(id) {
+    setEvents((prev) => prev.filter((e) => e.id !== id));
+  }
+
   return (
-    <main className="shell">
-      <p className="eyebrow">События колледжа</p>
-      <h1>Event Board</h1>
-      <p className="lead">Один компонент — много карточек.</p>
-      <EventCount count={events.length} />
-      <section className="grid" aria-label="Список событий">
-        {/* TODO 1: отобразите массив events через map и EventCard, используйте key={event.id} */}
-        <p className="muted">Карточки появятся после выполнения задания.</p>
-      </section>
+    <main className="container">
+      <h1>Доска событий</h1>
+      <p>Простой проект на React с компонентами и props.</p>
+      <AddEventForm onAdd={addEvent} />
+      {events.map((event) => (
+        <EventCard key={event.id} event={event} onRemove={removeEvent} />
+      ))}
     </main>
   );
 }

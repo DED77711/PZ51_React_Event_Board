@@ -1,9 +1,9 @@
-export default function EventCard({ title, date, place, category }) {
-  // TODO 2: замените временные значения на props
-  return <article className="card">
-    <span className="pill">Категория</span>
-    <h3 style={{ marginTop: 15 }}>Название события</h3>
-    <p className="muted">Дата</p>
-    <p>Место</p>
-  </article>;
+﻿export default function EventCard({ event, onRemove }) {
+  return (
+    <div className="card">
+      <h3>{event.title}</h3>
+      <p>Дата: {event.date}</p>
+      <button onClick={() => onRemove(event.id)}>Удалить</button>
+    </div>
+  );
 }
